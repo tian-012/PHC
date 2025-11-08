@@ -1,5 +1,5 @@
-defaults:
-  - _self_
+defaults:                   #config.yaml同级的子目录
+  - _self_                  #加载当前config.yaml本身的参数
   - env: env_im
   - robot: smpl_humanoid
   - learning: im

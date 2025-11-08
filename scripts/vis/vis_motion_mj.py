@@ -28,7 +28,7 @@ def add_visual_capsule(scene, point1, point2, radius, rgba):
         return
     scene.ngeom += 1  # increment ngeom
     # initialise a new capsule, add it to the scene using mjv_makeConnector
-    mujoco.mjv_initGeom(scene.geoms[scene.ngeom-1],
+    mujoco.mjvhe_initGeom(scene.geoms[scene.ngeom-1],
                         mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3),
                         np.zeros(3), np.zeros(9), rgba.astype(np.float32))
     mujoco.mjv_makeConnector(scene.geoms[scene.ngeom-1],
@@ -78,7 +78,7 @@ if __name__ == "__main__":
         "real_weight_porpotion_capsules": True,
         "real_weight_porpotion_boxes": True,
         "model": "smpl",
-        "big_ankle": True, 
+        "big_ankle": True,
         "freeze_hand": False,
         "box_body": True, 
         "body_params": {},

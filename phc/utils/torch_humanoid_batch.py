@@ -36,8 +36,9 @@ class Humanoid_Batch:
     def __init__(self, cfg, device = torch.device("cpu")):
         self.cfg = cfg
         self.mjcf_file = cfg.asset.assetFileName
-        
+
         parser = XMLParser(remove_blank_text=True)
+        print(">> loading MJCF:", self.mjcf_file, flush=True)
         tree = parse(BytesIO(open(self.mjcf_file, "rb").read()), parser=parser,)
         
         # Parse default classes to handle MuJoCo class inheritance

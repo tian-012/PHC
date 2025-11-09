@@ -1,0 +1,304 @@
+<mujoco model="ti5robot">
+  <compiler angle="radian" meshdir="./meshes_old/"/>
+  <option timestep='0.002' iterations='50' solver='Newton' gravity='0 0 -9.81' integrator = 'RK4'/>
+  <!-- 方法1：全局设置（最简单） -->
+
+
+  <asset>
+    <mesh name="BASE_S" file="BASE_S.STL"/>
+    <mesh name="L_HIP_P_S" file="L_HIP_P_S.STL"/>
+    <mesh name="L_HIP_R_S" file="L_HIP_R_S.STL"/>
+    <mesh name="L_HIP_Y_S" file="L_HIP_Y_S.STL"/>
+    <mesh name="L_KNEE_P_S" file="L_KNEE_P_S.STL"/>
+    <mesh name="L_ANKLE_P_S" file="L_ANKLE_P_S.STL"/>
+    <mesh name="L_ANKLE_R_S" file="L_ANKLE_R_S.STL"/>
+    <mesh name="R_HIP_P_S" file="R_HIP_P_S.STL"/>
+    <mesh name="R_HIP_R_S" file="R_HIP_R_S.STL"/>
+    <mesh name="R_HIP_Y_S" file="R_HIP_Y_S.STL"/>
+    <mesh name="R_KNEE_P_S" file="R_KNEE_P_S.STL"/>
+    <mesh name="R_ANKLE_P_S" file="R_ANKLE_P_S.STL"/>
+    <mesh name="R_ANKLE_R_S" file="R_ANKLE_R_S.STL"/>
+    <mesh name="WAIST_Y_S" file="WAIST_Y_S.STL"/>
+    <mesh name="WAIST_R_S" file="WAIST_R_S.STL"/>
+    <mesh name="WAIST_P_S" file="WAIST_P_S.STL"/>
+    <mesh name="L_SHOULDER_P_S" file="L_SHOULDER_P_S.STL"/>
+    <mesh name="L_SHOULDER_R_S" file="L_SHOULDER_R_S.STL"/>
+    <mesh name="L_SHOULDER_Y_S" file="L_SHOULDER_Y_S.STL"/>
+    <mesh name="L_ELBOW_Y_S" file="L_ELBOW_Y_S.STL"/>
+    <mesh name="L_WRIST_P_S" file="L_WRIST_P_S.STL"/>
+    <mesh name="L_WRIST_Y_S" file="L_WRIST_Y_S.STL"/>
+    <mesh name="L_WRIST_R_S" file="L_WRIST_R_S.STL"/>
+    <mesh name="R_SHOULDER_P_S" file="R_SHOULDER_P_S.STL"/>
+    <mesh name="R_SHOULDER_R_S" file="R_SHOULDER_R_S.STL"/>
+    <mesh name="R_SHOULDER_Y_S" file="R_SHOULDER_Y_S.STL"/>
+    <mesh name="R_ELBOW_Y_S" file="R_ELBOW_Y_S.STL"/>
+    <mesh name="R_WRIST_P_S" file="R_WRIST_P_S.STL"/>
+    <mesh name="R_WRIST_Y_S" file="R_WRIST_Y_S.STL"/>
+    <mesh name="R_WRIST_R_S" file="R_WRIST_R_S.STL"/>
+    <mesh name="NECK_Y_S" file="NECK_Y_S.STL"/>
+  </asset>
+
+  <default>
+    <joint armature="0.1" damping="2" frictionloss="0.5"/>
+  </default>
+
+  <worldbody>
+    <!-- <geom name="floor" pos="0 0 0" size="0 0 0.25" type="plane"  condim="3"/> -->
+    <body name="base_link" pos="0 0 0.95" euler=" 0 0 0">
+      <freejoint name="root"/>
+      <inertial pos="-6.5e-05 1e-06 -0.045045" quat="1 0 0 0" mass="5.294303" diaginertia="0.024433582611999998 0.016612578556 0.016497152209000002"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="BASE_S"/>
+      <!-- <geom type="mesh" rgba="1 1 1 1" mesh="BASE_S"/> -->
+      <body name="L_HIP_P_S" pos="0 0.0945 -0.067">
+        <inertial pos="0.012891999999999999 -0.041366999999999994 1e-06" quat="1 0 0 0" mass="1.602236" diaginertia="0.002350387347 0.002658669353 0.002307962669"/>
+        <joint name="L_HIP_P" pos="0 0 0" axis="0 1 0" range="-3.14 3.14" actuatorfrcrange="-267 267"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_P_S"/>
+        <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_P_S"/>
+        <body name="L_HIP_R_S" pos="0.058 0.044 0">
+          <inertial pos="-0.052494 -0.001116 -0.135556" quat="1 0 0 0" mass="2.123172" diaginertia="0.007651678789 0.008350089033 0.00334698021"/>
+          <joint name="L_HIP_R" pos="0 0 0" axis="1 0 0" range="-0.261 1.744" actuatorfrcrange="-63 63"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_R_S"/>
+          <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_R_S"/>
+          <body name="L_HIP_Y_S" pos="-0.058 0 -0.1972">
+            <inertial pos="0.001702 -0.007193 -0.198851" quat="1 0 0 0" mass="3.313288" diaginertia="0.017731261837000002 0.018149824549 0.006599775929"/>
+            <joint name="L_HIP_Y" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-121 121"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_Y_S"/>
+            <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_HIP_Y_S"/>
+            <body name="L_KNEE_P_S" pos="0 0.057 -0.2228">
+              <inertial pos="0.0006360000000000001 0.04339 -0.119639" quat="1 0 0 0" mass="2.644373" diaginertia="0.025184545238 0.023724867226 0.006275270264"/>
+              <joint name="L_KNEE_P" pos="0 0 0" axis="0 1 0" range="-0.8300 2.300" actuatorfrcrange="-267 267"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="L_KNEE_P_S"/>
+              <!-- <geom type="mesh" rgba="1 1 1 1" mesh="L_KNEE_P_S"/> -->
+              <body name="L_ANKLE_P_S" pos="-0.032248 -0.058 -0.36859">
+                <inertial pos="-0.005285 0.0029 0.00138" quat="1 0 0 0" mass="0.204699" diaginertia="0.000106648193 7.7879228e-05 0.00014637474900000002"/>
+                <joint name="L_ANKLE_P" pos="0 0 0" axis="0 -1 0" range="-1.570 0.3140" actuatorfrcrange="-63 63"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_ANKLE_P_S"/>
+                <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_ANKLE_P_S"/>
+                <body name="L_ANKLE_R_S" pos="0.023 0 0">
+                  <inertial pos="0.016272 -2e-06 -0.054217" quat="1 0 0 0" mass="1.67052" diaginertia="0.003480032579 0.00848575142 0.00691037666"/>
+                  <joint name="L_ANKLE_R" pos="0 0 0" axis="1 0 0" range="-0.340 0.340" actuatorfrcrange="-23 23"/>
+<!--                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="L_ANKLE_R_S"/>-->
+<!--                  <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_ANKLE_R_S"/>-->
+                  <geom type="mesh"
+                          mesh="L_ANKLE_R_S"
+                          contype="0"
+                          conaffinity="0"
+                          density="0"
+                          rgba="0.898039 0.917647 0.929412 1"/>
+                  <geom type="box"
+                                contype="1"
+                                conaffinity="1"
+                                group="1"
+                                density="1000"
+                                pos="0.022 0 -0.09"
+                                size="0.1325 0.055 0.015"
+                                rgba="1 0 0 0.3"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="R_HIP_P_S" pos="0 -0.0945 -0.067">
+        <inertial pos="0.012891999999999999 -0.041366999999999994 1e-06" quat="1 0 0 0" mass="1.602236" diaginertia="0.002350387347 0.002658669353 0.002307962669"/>
+        <joint name="R_HIP_P" pos="0 0 0" axis="0 -1 0" range="-3.14 3.14" actuatorfrcrange="-267 267"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_P_S"/>
+        <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_P_S"/>
+        <body name="R_HIP_R_S" pos="0.058 -0.044 0">
+          <inertial pos="-0.052494 -0.001116 -0.135556" quat="1 0 0 0" mass="2.123172" diaginertia="0.007651678789 0.008350089033 0.00334698021"/>
+          <joint name="R_HIP_R" pos="0 0 0" axis="-1 0 0" range="-0.2610 1.7440" actuatorfrcrange="-63 63"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_R_S"/>
+          <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_R_S"/>
+          <body name="R_HIP_Y_S" pos="-0.058 0 -0.1972">
+            <inertial pos="0.001702 -0.007193 -0.198851" quat="1 0 0 0" mass="3.313288" diaginertia="0.017731261837000002 0.018149824549 0.006599775929"/>
+            <joint name="R_HIP_Y" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-121 121"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_Y_S"/>
+            <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_HIP_Y_S"/>
+            <body name="R_KNEE_P_S" pos="0 -0.057 -0.2228">
+              <inertial pos="0.0006360000000000001 0.04339 -0.119639" quat="1 0 0 0" mass="2.644373" diaginertia="0.025184545238 0.023724867226 0.006275270264"/>
+              <joint name="R_KNEE_P" pos="0 0 0" axis="0 -1 0" range="-2.300 0.8300" actuatorfrcrange="-267 267"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_KNEE_P_S"/>
+              <!-- <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_KNEE_P_S"/> -->
+              <body name="R_ANKLE_P_S" pos="-0.032248 0.058 -0.36859">
+                <inertial pos="-0.005285 0.0029 0.00138" quat="1 0 0 0" mass="0.204699" diaginertia="0.000106648193 7.7879228e-05 0.00014637474900000002"/>
+                <joint name="R_ANKLE_P" pos="0 0 0" axis="0 1 0" range="-0.3140 1.5700" actuatorfrcrange="-63 63"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_ANKLE_P_S"/>
+                <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_ANKLE_P_S"/>
+                <body name="R_ANKLE_R_S" pos="0.023 0 0">
+                  <inertial pos="0.016272 -2e-06 -0.054217" quat="1 0 0 0" mass="1.67052" diaginertia="0.003480032579 0.00848575142 0.00691037666"/>
+                  <joint name="R_ANKLE_R" pos="0 0 0" axis="1 0 0" range="-0.3400 0.3400" actuatorfrcrange="-23 23"/>
+<!--                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_ANKLE_R_S"/>-->
+<!--                  <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_ANKLE_R_S"/>-->
+                  <geom type="mesh"
+                          mesh="R_ANKLE_R_S"
+                          contype="0"
+                          conaffinity="0"
+                          density="0"
+                          rgba="0.898039 0.917647 0.929412 1"/>
+
+                          <!-- 碰撞用 box -->
+                          <geom type="box"
+                                contype="1"
+                                conaffinity="1"
+                                group="1"
+                                density="1000"
+                                pos="0.022 0 -0.09"
+                                size="0.1325 0.055 0.015"
+                                rgba="1 0 0 0.3"/>
+
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      
+      <body name="WAIST_Y_S">
+        <inertial pos="-0.070117 0 0.109774" quat="1 0 0 0" mass="1.49971" diaginertia="0.002892639151 0.005042794342 0.003666403193"/>
+<!--        <joint name="WAIST_Y" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-63 63"/>-->
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_Y_S"/>
+        <!-- <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_Y_S"/> -->
+        <body name="WAIST_R_S" pos="-0.0495 0 0.127">
+          <inertial pos="0.047638 0.006061 0" quat="1 0 0 0" mass="1.36489" diaginertia="0.0013838946489999999 0.001586091616 0.001453676082"/>
+<!--          <joint name="WAIST_R" pos="0 0 0" axis="1 0 0" range="-0.61 0.61" actuatorfrcrange="-63 63"/>-->
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_R_S"/>
+          <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_R_S"/>
+          <body name="WAIST_P_S" pos="0.0495 0.0465 0">
+            <inertial pos="0.00211 -0.04656 0.245727" quat="1 0 0 0" mass="11.0809" diaginertia="0.119572 0.0853823 0.0653947"/>
+<!--            <joint name="WAIST_P" pos="0 0 0" axis="0 1 0" range="-0.244 0.523" actuatorfrcrange="-63 63"/>-->
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_P_S"/>
+            <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="WAIST_P_S"/>
+            <body name="L_SHOULDER_P_S" pos="0.0005 0.0775 0.336" euler="0.0 0 0">
+              <inertial pos="0.010619 -0.059179 0" quat="1 0 0 0" mass="1.4546679999999999" diaginertia="0.001954186556 0.0016309633759999998 0.002013157615"/>
+<!--               <joint name="L_SHOULDER_P" pos="0 0 0" axis="0 1 0" range="-3.14 3.14" actuatorfrcrange="-63 63"/>-->
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_P_S"/>
+              <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_P_S"/>
+              <body name="L_SHOULDER_R_S" pos="0.054 0.066 0" euler="-1.3 0 0">
+                <inertial pos="-0.046824 -0.072798 0.000381" quat="1 0 0 0" mass="1.014496" diaginertia="0.002349644494 0.001131637812 0.002633199673"/>
+<!--                 <joint name="L_SHOULDER_R" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-63 63"/>-->
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_R_S"/>
+                <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_R_S"/>
+                <body name="L_SHOULDER_Y_S" pos="-0.054 0.1395 0">
+                  <inertial pos="-0.003882 -0.10458 0.010336" quat="1 0 0 0" mass="1.098095" diaginertia="0.004355094775 0.00102492432 0.004159196881"/>
+<!--                   <joint name="L_SHOULDER_Y" pos="0 0 0" axis="0 1 0" range="-3.14 3.14" actuatorfrcrange="-42 42"/>-->
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_Y_S"/>
+                  <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="L_SHOULDER_Y_S"/>
+                  <body name="L_ELBOW_Y_S" pos="0 0.1605 0.051" euler="0 0 -1.52">
+                    <inertial pos="-0.000784 -0.079077 -0.047592" quat="1 0 0 0" mass="0.71504" diaginertia="0.0015318807949999999 0.000837959623 0.0013381406899999999"/>
+<!--                     <joint name="L_ELBOW_Y" pos="0 0 0" axis="0 0 1" range="-2.4 0.87" actuatorfrcrange="-42 42"/>-->
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="L_ELBOW_Y_S"/>
+                    <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_ELBOW_Y_S"/>
+                    <body name="L_WRIST_P_S" pos="0 0.1281 -0.051">
+                      <inertial pos="0 -0.051437 0.014735" quat="1 0 0 0" mass="0.7868890000000001" diaginertia="0.001872273263 0.000729272968 0.001675513763"/>
+<!--                       <joint name="L_WRIST_P" pos="0 0 0" axis="0 1 0" range="-3.14 3.14" actuatorfrcrange="-23 23"/> -->
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_P_S"/>
+                      <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_P_S"/>
+                      <body name="L_WRIST_Y_S" pos="9.0984e-05 0.14468 0.0425">
+                        <inertial pos="-0.000915 -0.000224 -0.039334" quat="1 0 0 0" mass="0.38146199999999997" diaginertia="0.000182718093 0.00021651213 0.000172529454"/>
+<!--                         <joint name="L_WRIST_Y" pos="0 0 0" axis="0 0 1" range="-0.69 0.69" actuatorfrcrange="-8.3 8.3"/> -->
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_Y_S"/>
+                        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_Y_S"/>
+                        <body name="L_WRIST_R_S" pos="0.030909 0.00022307 -0.0415">
+                           <inertial pos="-0.011723 -0.118518 -0.002744" quat="1 0 0 0" mass="0.553221" diaginertia="0.001538629013 0.0006011281409999999 0.001871429419"/>
+                          <!-- <joint name="L_WRIST_R" pos="0 0 0" axis="1 0 0" range="-2.35 0.348" actuatorfrcrange="-8.3 8.3"/> -->
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_R_S"/>
+                          <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_WRIST_R_S"/>
+
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="R_SHOULDER_P_S" pos="0.0005 -0.1705 0.336" euler="0.0 0 0">
+              <inertial pos="0.010619 -0.059179 0" quat="1 0 0 0" mass="1.4546679999999999" diaginertia="0.001954186556 0.0016309633759999998 0.002013157615"/>
+<!--               <joint name="R_SHOULDER_P" pos="0 0 0" axis="0 -1 0" range="-3.14 3.14" actuatorfrcrange="-63 63"/>-->
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_P_S"/>
+              <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_P_S"/>
+              <body name="R_SHOULDER_R_S" pos="0.054 -0.066 0" euler="1.3 0 0">
+                <inertial pos="-0.046824 -0.072798 0.000381" quat="1 0 0 0" mass="1.014496" diaginertia="0.002349644494 0.001131637812 0.002633199673"/>
+<!--                 <joint name="R_SHOULDER_R" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-63 63"/>-->
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_R_S"/>
+                <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_R_S"/>
+                <body name="R_SHOULDER_Y_S" pos="-0.054 -0.1395 0">
+                  <inertial pos="-0.003882 -0.10458 0.010336" quat="1 0 0 0" mass="1.098095" diaginertia="0.004355094775 0.00102492432 0.004159196881"/>
+<!--                   <joint name="R_SHOULDER_Y" pos="0 0 0" axis="0 -1 0" range="-3.14 3.14" actuatorfrcrange="-42 42"/>-->
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_Y_S"/>
+                  <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_SHOULDER_Y_S"/>
+                  <body name="R_ELBOW_Y_S" pos="0 -0.1605 0.051" euler="0 0 1.52">
+                    <inertial pos="-0.000784 -0.079077 -0.047592" quat="1 0 0 0" mass="0.71504" diaginertia="0.0015318807949999999 0.000837959623 0.0013381406899999999"/>
+<!--                     <joint name="R_ELBOW_Y" pos="0 0 0" axis="0 0 1" range="-0.87 2.4" actuatorfrcrange="-42 42"/>-->
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_ELBOW_Y_S"/>
+                    <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_ELBOW_Y_S"/>
+                    <body name="R_WRIST_P_S" pos="0 -0.1281 -0.051">
+                      <inertial pos="0 -0.051437 0.014735" quat="1 0 0 0" mass="0.7868890000000001" diaginertia="0.001872273263 0.000729272968 0.001675513763"/>
+                      <!-- <joint name="R_WRIST_P" pos="0 0 0" axis="0 -1 0" range="-3.14 3.14" actuatorfrcrange="-23 23"/> -->
+                      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_WRIST_P_S"/>
+                      <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_WRIST_P_S"/>
+                      <body name="R_WRIST_Y_S" pos="9.0984e-05 -0.14468 0.0425">
+                        <inertial pos="-0.000915 -0.000224 -0.039334" quat="1 0 0 0" mass="0.38146199999999997" diaginertia="0.000182718093 0.00021651213 0.000172529454"/>
+                        <!-- <joint name="R_WRIST_Y" pos="0 0 0" axis="0 0 1" range="-0.69 0.69" actuatorfrcrange="-8.3 8.3"/> -->
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.898039 0.917647 0.929412 1" mesh="R_WRIST_Y_S"/>
+                        <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="R_WRIST_Y_S"/>
+                        <body name="R_WRIST_R_S" pos="0.030909 -0.00022307 -0.0415">
+                          <inertial pos="-0.011723 -0.118518 -0.002744" quat="1 0 0 0" mass="0.553221" diaginertia="0.001538629013 0.0006011281409999999 0.001871429419"/>
+                          <!-- <joint name="R_WRIST_R" pos="0 0 0" axis="1 0 0" range="-0.348 2.35" actuatorfrcrange="-8.3 8.3"/> -->
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="R_WRIST_R_S"/>
+                          <geom type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="R_WRIST_R_S"/>
+
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="NECK_Y_S" pos="0.0005 -0.0465 0.365">
+              <inertial pos="0.0261 0.00014000000000000001 0.18196700000000002" quat="1 0 0 0" mass="2.50061" diaginertia="0.014941218582000001 0.017071265236000003 0.009101680967"/>
+              <!-- <joint name="NECK_Y" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-8.3 8.3"/> -->
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="NECK_Y_S"/>
+              <geom type="mesh" rgba="1 1 1 1" mesh="NECK_Y_S"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor joint="L_HIP_P" name="L_HIP_P" />
+    <motor joint="L_HIP_R" name="L_HIP_R"/>
+    <motor joint="L_HIP_Y" name="L_HIP_Y" />
+    <motor joint="L_KNEE_P" name="L_KNEE_P" />
+    <motor joint="L_ANKLE_P" name="L_ANKLE_P" />
+    <motor joint="L_ANKLE_R" name="L_ANKLE_R" />
+    <motor joint="R_HIP_P" name="R_HIP_P" />
+    <motor joint="R_HIP_R" name="R_HIP_R" />
+    <motor joint="R_HIP_Y" name="R_HIP_Y" />
+    <motor joint="R_KNEE_P" name="R_KNEE_P" />
+    <motor joint="R_ANKLE_P" name="R_ANKLE_P" />
+    <motor joint="R_ANKLE_R" name="R_ANKLE_R" />
+  </actuator>
+
+  <!-- setup scene -->
+  <statistic center="1.0 0.7 1.0" extent="0.8"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0.9 0.9 0.9"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-140" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="flat" rgb1="0 0 0" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+  </asset>
+  <worldbody>
+    <light pos="1 0 3.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"
+    friction="1.5 0.6 0.001"/>
+  </worldbody>
+
+</mujoco>

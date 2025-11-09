@@ -272,40 +272,15 @@
     <motor joint="L_HIP_P" name="L_HIP_P" />
     <motor joint="L_HIP_R" name="L_HIP_R"/>
     <motor joint="L_HIP_Y" name="L_HIP_Y" />
-<!--    <position kp="500" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_HIP_Y" name="L_HIP_Y"/>-->
     <motor joint="L_KNEE_P" name="L_KNEE_P" />
     <motor joint="L_ANKLE_P" name="L_ANKLE_P" />
     <motor joint="L_ANKLE_R" name="L_ANKLE_R" />
     <motor joint="R_HIP_P" name="R_HIP_P" />
     <motor joint="R_HIP_R" name="R_HIP_R" />
     <motor joint="R_HIP_Y" name="R_HIP_Y" />
-<!--    <position kp="500" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_HIP_Y" name="R_HIP_Y"/>-->
     <motor joint="R_KNEE_P" name="R_KNEE_P" />
     <motor joint="R_ANKLE_P" name="R_ANKLE_P" />
     <motor joint="R_ANKLE_R" name="R_ANKLE_R" />
-
-
-<!--    <position kp="500" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="WAIST_Y" name="WAIST_Y"/>-->
-<!--    <motor joint="WAIST_R" name="WAIST_R" />-->
-<!--    <motor joint="WAIST_P" name="WAIST_P" />-->
-<!--    <position kp="500" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="WAIST_R" name="WAIST_R"/>-->
-<!--    <position kp="500" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="WAIST_P" name="WAIST_P"/>-->
-
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_SHOULDER_P" name="L_SHOULDER_P"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_SHOULDER_R" name="L_SHOULDER_R"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_SHOULDER_Y" name="L_SHOULDER_Y"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_ELBOW_Y" name="L_ELBOW_Y"/>-->
-    <!-- <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_WRIST_P" name="L_WRIST_P"/>
-    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_WRIST_Y" name="L_WRIST_Y"/>
-    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="L_WRIST_R" name="L_WRIST_R"/> -->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_SHOULDER_P" name="R_SHOULDER_P"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_SHOULDER_R" name="R_SHOULDER_R"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_SHOULDER_Y" name="R_SHOULDER_Y"/>-->
-<!--    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_ELBOW_Y" name="R_ELBOW_Y"/>-->
-    <!-- <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_WRIST_P" name="R_WRIST_P"/>
-    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_WRIST_Y" name="R_WRIST_Y"/>
-    <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="R_WRIST_R" name="R_WRIST_R"/> -->
-    <!-- <position kp="300" kv="3" ctrllimited="true" ctrlrange="-10 10" joint="NECK_Y" name="NECK_Y"/> -->
   </actuator>
 
   <!-- setup scene -->
